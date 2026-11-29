@@ -15,8 +15,8 @@ using Cloud = pcl::PointCloud<pcl::PointXYZI>;
 // 消息容器由调用方创建，每次调用更新内容并发布。
 void publish(const Cloud& cloud, sensor_msgs::PointCloud2& msg,
              const ros::Publisher& pub) {
-  pcl::toROSMsg(cloud, msg);
-  msg.header.frame_id = "world";
+  pcl::toROSMsg(cloud, msg);//pcl变为ros信息
+  msg.header.frame_id = "world";//坐标系
   msg.header.stamp = ros::Time::now();
   pub.publish(msg);
   std::cout << "发了 " << msg.width * msg.height << " 个点，话题 /demo_room\n";
@@ -30,7 +30,7 @@ int main(int argc, char** argv) {
   auto cloud = pcl::make_shared<Cloud>();
   sensor_msgs::PointCloud2 msg;
   // 发布器在节点运行期间保持有效；true 表示锁存最后一帧。
-  auto pub = nh.advertise<sensor_msgs::PointCloud2>("/demo_room", 1, true);
+  auto pub = nh.advertise<sensor_msgs::PointCloud2>("/demo_room", 1, true);//ture保存，新开的Rviz也能收到。
 
   // 读取点云。
   const std::string path = argc > 1 ? argv[1] : dataPath("demo_room.pcd");
