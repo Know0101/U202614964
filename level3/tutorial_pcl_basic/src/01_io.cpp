@@ -1,4 +1,3 @@
-// 3.1 参考答案
 #include <pcl/common/common.h>
 #include <pcl/io/pcd_io.h>
 #include <pcl/point_cloud.h>
