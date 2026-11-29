@@ -69,13 +69,13 @@ void cluster(const Cloud::ConstPtr& cloud, std::vector<pcl::PointIndices>& clust
   extraction.setMaxClusterSize(10000);
 
   clusters.clear();
-  extraction.extract(clusters);
+  extraction.extract(clusters);//输出每一堆点下标集合
 }
 
 std::size_t clusterCenter(const Cloud::ConstPtr& cloud, const pcl::PointIndices& one,
                           Eigen::Vector4f& centroid) {
-  pcl::compute3DCentroid(*cloud, one.indices, centroid);
-  return one.indices.size();
+  pcl::compute3DCentroid(*cloud, one.indices, centroid);//质心
+  return one.indices.size();//点数
 }
 
 void describeClusters(const Cloud::ConstPtr& cloud,
