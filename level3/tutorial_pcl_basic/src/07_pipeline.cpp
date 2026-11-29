@@ -1,4 +1,3 @@
-// 3.7 参考答案
 #include <pcl/common/centroid.h>
 #include <pcl/filters/crop_box.h>
 #include <pcl/filters/statistical_outlier_removal.h>
